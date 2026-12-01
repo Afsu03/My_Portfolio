@@ -39,9 +39,20 @@ export const ExperienceSection: React.FC = () => {
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#BE185D]/15">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#FCE7F3] text-[#BE185D] mb-2">
-                      <Briefcase className="w-3.5 h-3.5" />
-                      <span>{exp.type}</span>
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#FCE7F3] text-[#BE185D]">
+                        <Briefcase className="w-3.5 h-3.5" />
+                        <span>{exp.type}</span>
+                      </div>
+                      {exp.id === 'krishtek-intern' && (
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-300">
+                          <span className="relative flex h-1.5 w-1.5">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                          </span>
+                          <span>Currently Working • 1 Month</span>
+                        </div>
+                      )}
                     </div>
                     <h3 className="text-2xl font-display font-bold text-[#19111E]">
                       {exp.role}

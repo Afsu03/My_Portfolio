@@ -82,15 +82,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           onMouseEnter={() => sounds.playHover()}
           className="flex items-center space-x-2.5 group"
         >
-          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#DB2777] via-[#BE185D] to-[#9D174D] flex items-center justify-center text-white font-display font-bold text-sm shadow-[0_0_15px_rgba(190,24,93,0.45)] group-hover:scale-105 transition-transform">
-            AK
+          <div className="w-8 h-8 rounded-full p-0.5 bg-gradient-to-tr from-[#DB2777] via-[#BE185D] to-[#9D174D] shadow-[0_0_15px_rgba(190,24,93,0.35)] group-hover:scale-105 transition-transform overflow-hidden">
+            <img
+              src="./images/afsana-avatar.jpg"
+              alt="Afsana Kathoon"
+              className="w-full h-full rounded-full object-cover object-top"
+            />
           </div>
           <div className="hidden sm:flex flex-col">
             <span className="font-display font-bold text-sm tracking-tight text-[#19111E]">
               Afsana Kathoon
             </span>
             <span className="text-[10px] text-[#BE185D] font-mono tracking-wider -mt-1 font-semibold">
-              AI & FULL STACK
+              MERN • SALESFORCE • AI
             </span>
           </div>
         </a>

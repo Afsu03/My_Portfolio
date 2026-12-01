@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Code2, Cpu, Binary, Database, Wrench, Search, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Code2, Cpu, Binary, Database, Wrench, Search, Sparkles, CheckCircle2, Layers, Cloud } from 'lucide-react';
 import { skillCategories } from '../../data/resumeData';
 import { sounds } from '../../utils/sound';
 import { Card3D } from '../ui/Card3D';
@@ -11,11 +11,13 @@ export const SkillsSection: React.FC = () => {
 
   const getIcon = (iconName: string) => {
     switch (iconName) {
-      case 'Code2': return <Code2 className="w-5 h-5" />;
-      case 'Cpu': return <Cpu className="w-5 h-5" />;
-      case 'Binary': return <Binary className="w-5 h-5" />;
-      case 'Database': return <Database className="w-5 h-5" />;
-      default: return <Wrench className="w-5 h-5" />;
+      case 'Layers': return <Layers className="w-5 h-5 text-[#BE185D]" />;
+      case 'Cloud': return <Cloud className="w-5 h-5 text-[#00A1E0]" />;
+      case 'Code2': return <Code2 className="w-5 h-5 text-[#BE185D]" />;
+      case 'Cpu': return <Cpu className="w-5 h-5 text-[#9D174D]" />;
+      case 'Binary': return <Binary className="w-5 h-5 text-[#DB2777]" />;
+      case 'Database': return <Database className="w-5 h-5 text-[#831843]" />;
+      default: return <Wrench className="w-5 h-5 text-[#BE185D]" />;
     }
   };
 

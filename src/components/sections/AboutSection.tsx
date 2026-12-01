@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, Sparkles, Terminal, MapPin } from 'lucide-react';
+import { GraduationCap, Sparkles, Terminal, MapPin, CheckCircle2 } from 'lucide-react';
 import { personalInfo, educationList } from '../../data/resumeData';
 import { Card3D } from '../ui/Card3D';
 
@@ -23,17 +23,45 @@ export const AboutSection: React.FC = () => {
           {/* Main Story & Philosophy */}
           <div className="lg:col-span-7 space-y-6">
             <div className="p-6 sm:p-8 rounded-3xl glass-panel-elevated bg-white/90 border-[#BE185D]/25 shadow-glass">
-              <h3 className="text-xl font-display font-bold text-[#19111E] mb-4 flex items-center gap-2">
-                <span>Who I Am</span>
-                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#FCE7F3] text-[#BE185D] font-semibold">
-                  Computer Science Engineer
-                </span>
-              </h3>
+              {/* Executive Profile Identity Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-6 mb-6 border-b border-[#BE185D]/15">
+                <div className="relative shrink-0">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-0.5 bg-gradient-to-tr from-[#DB2777] via-[#BE185D] to-[#9D174D] shadow-[0_4px_20px_rgba(190,24,93,0.25)]">
+                    <div className="w-full h-full rounded-[14px] overflow-hidden bg-white">
+                      <img
+                        src="./images/afsana-avatar.jpg"
+                        alt="Afsana Kathoon A"
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                  </div>
+                  <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white" title="Open for High-Impact Roles" />
+                </div>
+
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 className="text-xl font-display font-bold text-[#19111E] flex items-center gap-1.5">
+                      <span>Afsana Kathoon A</span>
+                      <CheckCircle2 className="w-4 h-4 text-[#BE185D]" />
+                    </h3>
+                    <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#FCE7F3] text-[#BE185D] font-semibold">
+                      Full-Stack • Salesforce • AI
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#665C6B] font-mono">
+                    Dr. N.G.P Institute of Technology • B.E. CSE (CGPA 8.16) • Krishtek MERN Intern
+                  </p>
+                </div>
+              </div>
+
+              <h4 className="text-base font-display font-bold text-[#19111E] mb-3">
+                Full-Stack Architecture & Declarative Automation
+              </h4>
               <p className="text-sm sm:text-base text-[#19111E]/80 leading-relaxed mb-4 font-sans">
                 {personalInfo.bio}
               </p>
               <p className="text-sm sm:text-base text-[#19111E]/80 leading-relaxed font-sans">
-                My engineering approach combines algorithmic rigor with modern AI orchestration. Whether designing multi-tenant systems with AES-256-GCM encryption, building deterministic log parsers processing 35,000+ events every second, or training ML classification pipelines, I prioritize scalability, reliability, and human-centric software.
+                My engineering approach combines modern full-stack development, declarative enterprise automation in Salesforce, and applied artificial intelligence. Currently developing responsive MERN modules for the ReNote marketplace at Krishtek Computers, alongside architecting Record-Triggered Flows with automated approval routing in Salesforce and production-grade software backends.
               </p>
 
               <div className="mt-6 pt-6 border-t border-[#BE185D]/15 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
@@ -51,21 +79,21 @@ export const AboutSection: React.FC = () => {
             {/* Core Competencies highlights */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="p-4 rounded-2xl glass-panel bg-white/80 border-[#BE185D]/20">
-                <div className="text-[#BE185D] font-display font-bold text-lg mb-1">01. Agentic AI</div>
+                <div className="text-[#BE185D] font-display font-bold text-lg mb-1">01. MERN Stack</div>
                 <p className="text-xs text-[#665C6B] leading-relaxed">
-                  Multi-agent LLM pipelines, Zod structured validation, Agentforce workflows.
+                  React.js interfaces, Node/Express REST APIs, MongoDB schemas, ReNote marketplace.
                 </p>
               </div>
               <div className="p-4 rounded-2xl glass-panel bg-white/80 border-[#BE185D]/20">
-                <div className="text-[#BE185D] font-display font-bold text-lg mb-1">02. Backends</div>
+                <div className="text-[#BE185D] font-display font-bold text-lg mb-1">02. Salesforce</div>
                 <p className="text-xs text-[#665C6B] leading-relaxed">
-                  Sub-second query caching, normalized MySQL/PostgreSQL schemas, RESTful APIs.
+                  Flow Builder, multi-tier approvals, Permission Sets, 39 Trailhead badges, Adventurer.
                 </p>
               </div>
               <div className="p-4 rounded-2xl glass-panel bg-white/80 border-[#BE185D]/20">
-                <div className="text-[#BE185D] font-display font-bold text-lg mb-1">03. Machine Learning</div>
+                <div className="text-[#BE185D] font-display font-bold text-lg mb-1">03. AI & Systems</div>
                 <p className="text-xs text-[#665C6B] leading-relaxed">
-                  Classification pipelines, NLP text analysis, clinical risk stratification.
+                  Agentforce, ML classification pipelines, Google Gemini LLMs, high-throughput engines.
                 </p>
               </div>
             </div>

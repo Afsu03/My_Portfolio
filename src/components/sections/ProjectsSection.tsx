@@ -10,14 +10,26 @@ interface ProjectsSectionProps {
   onSelectProject: (project: Project) => void;
 }
 
+type FilterType = 'All' | 'Full Stack (MERN)' | 'Salesforce' | 'AI & Machine Learning';
+
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProject }) => {
-  const [filter, setFilter] = useState<'All' | 'AI / LLM' | 'Machine Learning' | 'Systems'>('All');
+  const [filter, setFilter] = useState<FilterType>('All');
 
   const filteredProjects = projectsList.filter(p => {
     if (filter === 'All') return true;
-    if (filter === 'Systems') return p.category === 'IoT / Systems' || p.category === 'Full Stack';
-    return p.category === filter;
+    if (filter === 'Full Stack (MERN)') return p.category === 'Full Stack' || p.category === 'IoT / Systems';
+    if (filter === 'Salesforce') return p.category === 'Salesforce';
+    if (filter === 'AI & Machine Learning') return p.category === 'AI / LLM' || p.category === 'Machine Learning';
+    return true;
   });
+
+  const featuredProject = filter === 'Salesforce'
+    ? projectsList.find(p => p.id === 'salesforce-hr-flows')
+    : filter === 'Full Stack (MERN)'
+    ? projectsList.find(p => p.id === 'renote-marketplace')
+    : projectsList.find(p => p.id === 'aegis-ai') || filteredProjects[0];
+
+  const gridProjects = filteredProjects.filter(p => p.id !== featuredProject?.id);
 
   return (
     <section id="projects" className="relative py-24 px-4 sm:px-6 lg:px-12 z-10">
@@ -26,20 +38,20 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
         <div className="flex flex-col items-center text-center mb-12">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#FCE7F3] text-[#BE185D] text-xs font-mono font-semibold mb-3 border border-[#BE185D]/25">
             <Sparkles className="w-3 h-3" />
-            <span>03. FEATURED SYSTEMS & AI PLATFORMS</span>
+            <span>03. FEATURED WORK & ENGINEERING ARCHITECTURES</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold text-[#19111E] tracking-tight mb-4">
-            Architected for <span className="bg-gradient-to-r from-[#BE185D] via-[#DB2777] to-[#9D174D] bg-clip-text text-transparent">Scale & Intelligence</span>
+            Architected for <span className="bg-gradient-to-r from-[#BE185D] via-[#DB2777] to-[#9D174D] bg-clip-text text-transparent">Scale & Automation</span>
           </h2>
           <p className="text-sm sm:text-base text-[#665C6B] max-w-2xl font-sans">
-            Production-grade systems featuring deterministic multi-format log ingestion, multi-agent AI orchestration, sub-second query caching, and clinical predictive classifiers.
+            MERN full-stack platforms, Salesforce Flow automations & approval workflows, multi-agent AI systems, and machine learning risk pipelines.
           </p>
         </div>
 
         {/* Filter Pills */}
         <div className="flex justify-center mb-12">
-          <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full glass-panel bg-white/80 border-[#BE185D]/20">
-            {(['All', 'AI / LLM', 'Machine Learning', 'Systems'] as const).map((tab) => (
+          <div className="inline-flex flex-wrap justify-center items-center gap-1.5 p-1.5 rounded-full glass-panel bg-white/80 border border-[#BE185D]/20">
+            {(['All', 'Full Stack (MERN)', 'Salesforce', 'AI & Machine Learning'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => {
@@ -59,13 +71,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
           </div>
         </div>
 
-        {/* Featured Hero Project: AegisAI */}
-        {projectsList[0] && (filter === 'All' || filter === 'AI / LLM') && (
+        {/* Dynamic Flagship Project Card */}
+        {featuredProject && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            key={featuredProject.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
             className="mb-12"
           >
             <Card3D
@@ -76,26 +88,31 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                 <div className="lg:col-span-7 space-y-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#FCE7F3] text-[#BE185D] border border-[#BE185D]/30 shadow-sm flex items-center gap-1">
-                      <Zap className="w-3 h-3" /> FEATURED FLAGSHIP
+                      <Zap className="w-3 h-3" /> FEATURED ARCHITECTURE
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-[#665C6B] bg-white border border-[#BE185D]/15">
-                      4-Agent LLM Orchestration
+                      {featuredProject.category}
                     </span>
+                    {featuredProject.id === 'renote-marketplace' && (
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-300 font-semibold">
+                        Krishtek Internship
+                      </span>
+                    )}
                   </div>
 
                   <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-[#19111E]">
-                    {projectsList[0].title}
+                    {featuredProject.title}
                   </h3>
                   <div className="text-sm font-semibold text-[#BE185D] -mt-2 font-mono">
-                    {projectsList[0].subtitle}
+                    {featuredProject.subtitle}
                   </div>
 
                   <p className="text-sm text-[#19111E]/80 leading-relaxed font-sans">
-                    {projectsList[0].architectureSummary}
+                    {featuredProject.architectureSummary}
                   </p>
 
                   <ul className="space-y-2 pt-1 text-xs text-[#665C6B]">
-                    {projectsList[0].bullets.slice(0, 3).map((bullet, idx) => (
+                    {featuredProject.bullets.slice(0, 3).map((bullet, idx) => (
                       <li key={idx} className="flex items-start space-x-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#BE185D] shrink-0 mt-1.5" />
                         <span className="leading-relaxed">{bullet}</span>
@@ -104,7 +121,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   </ul>
 
                   <div className="flex flex-wrap gap-1.5 pt-2">
-                    {projectsList[0].technologies.map((t, idx) => (
+                    {featuredProject.technologies.map((t, idx) => (
                       <span
                         key={idx}
                         className="px-2.5 py-0.5 rounded-full bg-white text-[11px] font-mono text-[#19111E] border border-[#BE185D]/20 shadow-sm"
@@ -118,7 +135,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     <button
                       onClick={() => {
                         sounds.playClick();
-                        onSelectProject(projectsList[0]);
+                        onSelectProject(featuredProject);
                       }}
                       onMouseEnter={() => sounds.playHover()}
                       className="flex items-center space-x-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#BE185D] via-[#DB2777] to-[#9D174D] text-white text-xs font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-all"
@@ -128,7 +145,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     </button>
 
                     <a
-                      href={projectsList[0].githubUrl}
+                      href={featuredProject.githubUrl}
                       target="_blank"
                       rel="noreferrer"
                       onMouseEnter={() => sounds.playHover()}
@@ -143,7 +160,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
 
                 {/* Metrics Visual Deck */}
                 <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-                  {projectsList[0].metrics.map((m, idx) => (
+                  {featuredProject.metrics.map((m, idx) => (
                     <div
                       key={idx}
                       className="p-4 rounded-2xl bg-white border border-[#BE185D]/25 shadow-sm flex flex-col justify-between"
@@ -167,7 +184,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
 
         {/* Secondary Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredProjects.slice(filter === 'All' ? 1 : 0).map((proj) => (
+          {gridProjects.map((proj) => (
             <motion.div
               key={proj.id}
               initial={{ opacity: 0, y: 25 }}
@@ -181,7 +198,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#FCE7F3] text-[#BE185D] border border-[#BE185D]/20">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#FCE7F3] text-[#BE185D] border border-[#BE185D]/20">
                       {proj.category}
                     </span>
                     <span className="text-[10px] font-mono text-[#665C6B]">
@@ -189,9 +206,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-display font-bold text-[#19111E] mb-1">
+                  <h4 className="text-xl font-display font-bold text-[#19111E] mb-1">
                     {proj.title}
-                  </h3>
+                  </h4>
                   <div className="text-xs font-semibold text-[#BE185D] mb-3 font-mono">
                     {proj.subtitle}
                   </div>

@@ -2,7 +2,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: 'AI / LLM' | 'Machine Learning' | 'Full Stack' | 'IoT / Systems';
+  category: 'AI / LLM' | 'Machine Learning' | 'Full Stack' | 'IoT / Systems' | 'Salesforce';
   featured: boolean;
   technologies: string[];
   githubUrl: string;
@@ -15,7 +15,7 @@ export interface Project {
   bullets: string[];
   architectureSummary: string;
   accentColor: string;
-  status: 'Production' | 'Featured' | 'Completed' | 'Research';
+  status: 'Production' | 'Featured' | 'Completed' | 'Research' | 'In Progress';
 }
 
 export interface SkillCategory {

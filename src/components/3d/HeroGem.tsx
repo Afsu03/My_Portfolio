@@ -61,9 +61,12 @@ export const HeroGem: React.FC<HeroGemProps> = ({ mousePos }) => {
     }
   });
 
+  const isDesktop = typeof window !== 'undefined' ? window.innerWidth >= 1024 : true;
+  const gemPosition: [number, number, number] = isDesktop ? [1.6, 0.1, -1.0] : [0, 0, -1.0];
+
   return (
     <Float speed={2} rotationIntensity={0.5} floatIntensity={1.2}>
-      <group position={[0, 0, 0]}>
+      <group position={gemPosition}>
         {/* Central Rich Royal Dark Pink Crystalline Gem */}
         <mesh ref={meshRef} scale={1.45}>
           <icosahedronGeometry args={[1, 1]} />
